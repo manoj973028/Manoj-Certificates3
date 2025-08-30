@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manoj Certificates</title>
+  <style>
+    :root { --bg:radial-gradient(1200px circle at 20% 0%, #f7c1c1 10%, #f5f7fb 40%, #87d16c 250%); --card:#151823; --muted:#5e6b7c; --text:#0f172a; --text-on-card:#e8eefc; --brand:#3366ff; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header { display:flex; align-items: center; justify-content: space-between; gap:16px; margin-bottom: 18px; }
+    .title { display:flex; align-items:center; gap:10px; }
+    .avatar { width:82px; height:82px; border-radius:50%; object-fit: cover; border:2px solid #e6ebf5; box-shadow: 0 4px 16px rgba(0,0,0,.15); background:#d9dee7; }
+    .badge { font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); background: color-mix(in oklab, var(--brand) 16%, transparent); border:1px solid color-mix(in oklab, var(--brand) 40%, transparent); padding:6px 10px; border-radius:999px; }
+    h1 { font-size: clamp(20px, 2vw + 10px, 28px); margin:0; }
+    p.lead { margin:0; color:var(--muted); }
+
+    .gallery { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:16px; }
+    .card { background:var(--card); color:var(--text-on-card); border:1px solid #202534; border-radius:12px; overflow:hidden; transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+    .thumb { display:block; aspect-ratio: 16/11; width:100%; object-fit: cover; background:#0a0c12; }
+    .meta { padding:10px 12px 12px; border-top:1px solid #202534; background-color: #76787a;}
+    .meta h3 { font-size: 15px; margin:0 0 2px; font-weight:600; color: rgb(246, 221, 158);}
+    .meta span { color: #cff16f; font-size:12px; }
+
+    /* Lightbox using :target (no JS) */
+    .lightbox { position: fixed; inset:0; display:none; place-items:center; background: rgba(0,0,0,.85); padding:24px; z-index: 50; }
+    .lightbox:target { display:grid; }
+    .lightbox img { max-width: min(1100px, 95vw); max-height: 85vh; width:auto; height:auto; border-radius:10px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+    .lightbox p { margin:10px 0 0; color:#d2dbeb; text-align:center; font-size:14px; }
+    .close { position:absolute; top:16px; right:16px; background:#10131a; border:1px solid #263149; color:#c9d7ef; width:40px; height:40px; display:grid; place-items:center; border-radius:10px; font-size:22px; line-height:1; }
+    .hint { margin-top:14px; color:var(--muted); font-size:12px; }
+
+    footer { margin: 26px 0 8px; color:var(--muted); font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <img class="avatar" src="manoj.jpg" alt="Manoj Kumar">
+        <span class="badge">Portfolio</span>
+        <div>
+          <h1>Manoj Kumar — Certificates</h1>
+          <p class="lead">Responsive single‑file HTML + CSS gallery. Click any certificate to preview.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="gallery">
+      <!-- Replace the src values with your actual image file names placed next to this HTML file -->
+      <a class="card" href="#img1" aria-label="Open Secondary School Certificate">
+        <img class="thumb" src="ssc-certificate.jpg" alt="Secondary School Certificate (SSC)">
+        <div class="meta"><h3>Secondary School Certificate</h3><span>BSE, Andhra Pradesh</span></div>
+      </a>
+      <a class="card" href="#img2" aria-label="Open Intermediate Certificate">
+        <img class="thumb" src="Inter.jpg" alt="Intermediate Pass Certificate (BIEAP)">
+        <div class="meta"><h3>Intermediate Pass Certificate</h3><span>Board of Intermediate Education, AP</span></div>
+      </a>
+
+      <a class="card" href="#img3" aria-label="Open Provisional Certificate">
+        <img class="thumb" src="provisional-certificate.jpg" alt="Provisional Certificate">
+        <div class="meta"><h3>Provisional Certificate</h3><span>JNTU Anantapur</span></div>
+      </a>
+      
+      <a class="card" href="#img4" aria-label="Open Marks Memo">
+        <img class="thumb" src="marks-memo.jpg" alt="Consolidated Marks Memo">
+        <div class="meta"><h3>Consolidated Marks Memo</h3><span>JNTU Anantapur</span></div>
+      </a>
+
+
+      <a class="card" href="#img5" aria-label="Open DevTown React Portfolio">
+        <img class="thumb" src="devtown-react-portfolio.jpg" alt="DevTown React Portfolio Certificate">
+        <div class="meta"><h3>React Portfolio Bootcamp</h3><span>DevTown</span></div>
+      </a>
+
+      <a class="card" href="#img6" aria-label="Open Data Science Participation">
+        <img class="thumb" src="iit-delhi-data-science.jpg" alt="Data Science Participation Certificate">
+        <div class="meta"><h3>Data Science Program</h3><span>IIT Delhi DevClub</span></div>
+      </a>
+
+      <a class="card" href="#img7" aria-label="Open Full Stack Web Development">
+        <img class="thumb" src="tapacademy-fullstack.jpg" alt="Full Stack Development Certificate">
+        <div class="meta"><h3>Full Stack Web Development</h3><span>Tap Academy</span></div>
+      </a>
+
+      <a class="card" href="#img8" aria-label="Open Project Completion">
+        <img class="thumb" src="personifwy-project.jpg" alt="Project Completion Certificate">
+        <div class="meta"><h3>Project Completion</h3><span>Personifwy</span></div>
+      </a>
+
+      <a class="card" href="#img9" aria-label="Open DevTown MSIT">
+        <img class="thumb" src="devtown-msit.jpg" alt="DevTown MSIT Certificate">
+        <div class="meta"><h3>DevTown x MSIT</h3><span>React Portfolio</span></div>
+      </a>
+      
+    </div>
+
+    <p class="hint">Tip: Keep your certificate image files in the same folder as this `index.html` and rename them to match the placeholders above, or change the `src` paths.</p>
+
+    <!-- Lightboxes (full-screen previews) -->
+    <div id="img1" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="ssc-certificate.jpg" alt="Secondary School Certificate (SSC)"><p>Secondary School Certificate — BSE, Andhra Pradesh</p></div>
+    <div id="img2" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="Inter.jpg" alt="Intermediate Pass Certificate (BIEAP)"><p>Intermediate Pass Certificate — Board of Intermediate Education, Andhra Pradesh</p></div>
+    <div id="img3" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="provisional-certificate.jpg" alt="Provisional Certificate"><p>Provisional Certificate — JNTU Anantapur</p></div>
+    <div id="img4" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="marks-memo.jpg" alt="Consolidated Marks Memo"><p>Consolidated Marks Memo — JNTU Anantapur</p></div>
+    <div id="img5" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="devtown-react-portfolio.jpg" alt="DevTown React Portfolio Certificate"><p>React Portfolio Bootcamp — DevTown</p></div>
+    <div id="img6" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="iit-delhi-data-science.jpg" alt="Data Science Participation Certificate"><p>Data Science Program — IIT Delhi DevClub</p></div>
+    <div id="img7" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="tapacademy-fullstack.jpg" alt="Full Stack Development Certificate"><p>Full Stack Web Development — Tap Academy</p></div>
+    <div id="img8" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="personifwy-project.jpg" alt="Project Completion Certificate"><p>Project Completion — Personifwy</p></div>
+    <div id="img9" class="lightbox"><a href="#" class="close" aria-label="Close">×</a><img src="devtown-msit.jpg" alt="DevTown MSIT Certificate"><p>React Portfolio — DevTown x MSIT</p></div>
+
+    <footer>© <span id="y"></span> Manoj Kumar · Single-file HTML + CSS</footer>
+  </div>
+
+  <script>
+    // Small enhancement: update year without external JS files
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
